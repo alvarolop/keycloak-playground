@@ -13,7 +13,7 @@ metadata:
 spec:
   selector:
     app: {{ .Values.postgresql.name }}
-  type: LoadBalancer
+  type: ClusterIP  # Keycloak reaches it inside the cluster; LoadBalancer published 5432 on a public cloud load balancer
   ports:
   - port: 5432
     targetPort: 5432
